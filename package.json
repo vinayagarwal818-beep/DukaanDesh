@@ -1,0 +1,55 @@
+{
+  "name": "dukaandesk",
+  "version": "1.0.0",
+  "description": "DukaanDesk - Offline Retail Shop Inventory, Billing & Catalogue Desktop App",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "postinstall": "node -e \"require('child_process').execSync('prebuild-install -r electron -t 33.2.1', { cwd: 'node_modules/better-sqlite3', stdio: 'inherit' })\"",
+    "test": "node -e \"const {execFileSync} = require('child_process'); execFileSync(require('electron'), ['tests/core-flows.test.js'], { env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' }, stdio: 'inherit' })\"",
+    "build": "electron-builder --win nsis"
+  },
+  "keywords": ["inventory", "billing", "pos", "sqlite", "electron", "dukaandesk"],
+  "author": "DukaanDesk",
+  "license": "MIT",
+  "dependencies": {
+    "better-sqlite3": "^11.8.1",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "@electron/rebuild": "^3.7.2"
+  },
+  "build": {
+    "appId": "com.dukaandesk.desktop",
+    "productName": "DukaanDesk",
+    "npmRebuild": false,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/better-sqlite3/**/*"
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
